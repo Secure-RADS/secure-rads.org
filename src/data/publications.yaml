@@ -1,3 +1,12 @@
+- id: gdpr-transparency-sce-2027
+  year: 2027
+  venue: Australasian Information Security Conference (AISC) · ACSW ’27
+  status: Accepted; to appear
+  title: "A Secure Computing Environment that supports Principle of Transparency in General Data Protection Regulation (GDPR) for consent-centric workflows"
+  authors: Arwa Najdi, Belpa Gamage Ranuga Disansa, Rukshan Indika Athauda, Herath Mudiyanselage Nelanga Dilum Bandara, and Suhuai Luo
+  abstract: This paper presents a Secure Computing Environment (SCE) within the Secure and Transparent Data Processing (ST-DP) architecture to support the GDPR principle of transparency in consent-centric workflows. Using attested enclaves, KMS-gated decryption, and a verifiable processing log, the system enables computation over personal data without exposing raw records to the data controller.
+  repository: https://github.com/Secure-RADS/st-dp
+
 - id: gdpr-technical-framework-2025
   year: 2025
   venue: Australasian Computer Science Week · ACSW ’25

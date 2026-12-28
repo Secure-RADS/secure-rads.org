@@ -17,30 +17,54 @@ const publications = (await getCollection("publications")).sort(
     <p class="page-intro">Work on technical approaches to data protection, secure computation, and data subject rights.</p>
     <div class="publication-list">
       {
-        publications.map((publication, index) => (
-          <article class="publication-card">
-            <div class="publication-icon" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </div>
-            <div class="publication-info">
-              <p class="publication-meta">
-                {publication.data.venue} · {publication.data.year} · {publication.data.pages}
-              </p>
-              <h2>{publication.data.title}</h2>
-              <p class="authors">{publication.data.authors}</p>
-              <p class="abstract">{publication.data.abstract}</p>
-              <a
-                class="text-link"
-                href={`https://doi.org/${publication.data.doi}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {publication.data.linkLabel} <span class="icon" aria-hidden="true" set:html={arrowUpRight} />
-              </a>
-              <p class="doi">DOI: {publication.data.doi}</p>
-            </div>
-          </article>
-        ))
+        publications.map((publication, index) => {
+          const metaParts = [
+            publication.data.venue,
+            String(publication.data.year),
+            publication.data.pages ?? publication.data.status,
+          ].filter(Boolean);
+
+          return (
+            <article class="publication-card">
+              <div class="publication-icon" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </div>
+              <div class="publication-info">
+                <p class="publication-meta">{metaParts.join(" · ")}</p>
+                <h2>{publication.data.title}</h2>
+                <p class="authors">{publication.data.authors}</p>
+                <p class="abstract">{publication.data.abstract}</p>
+                {(publication.data.doi || publication.data.repository) && (
+                  <div class="publication-links">
+                    {publication.data.doi && (
+                      <a
+                        class="text-link"
+                        href={`https://doi.org/${publication.data.doi}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {publication.data.linkLabel ?? "View publication"}{" "}
+                        <span class="icon" aria-hidden="true" set:html={arrowUpRight} />
+                      </a>
+                    )}
+                    {publication.data.repository && (
+                      <a
+                        class="text-link"
+                        href={publication.data.repository}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        View code on GitHub{" "}
+                        <span class="icon" aria-hidden="true" set:html={arrowUpRight} />
+                      </a>
+                    )}
+                  </div>
+                )}
+                {publication.data.doi && <p class="doi">DOI: {publication.data.doi}</p>}
+              </div>
+            </article>
+          );
+        })
       }
     </div>
   </section>

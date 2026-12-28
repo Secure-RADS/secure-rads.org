@@ -6,12 +6,14 @@ const publications = defineCollection({
   schema: z.object({
     year: z.number().int(),
     venue: z.string(),
-    pages: z.string(),
+    pages: z.string().optional(),
+    status: z.string().optional(),
     title: z.string(),
     authors: z.string(),
     abstract: z.string(),
-    doi: z.string(),
-    linkLabel: z.string(),
+    doi: z.string().optional(),
+    linkLabel: z.string().optional(),
+    repository: z.string().url().optional(),
   }),
 });
 
